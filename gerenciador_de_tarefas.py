@@ -1,3 +1,26 @@
+class GerenciadorDeVendas:
+
+    def processar_venda_e_gerar_relatorio(self, itens, cliente, metodo_pagamento):
+        total = self.calcular_total(itens)
+        total = self.aplicar_desconto(total, cliente)
+
+        self.processar_pagamento(total, metodo_pagamento)
+
+        relatorio = self.gerar_relatorio(cliente, total)
+        self.salvar_relatorio(relatorio)
+
+        print("Venda processada com sucesso")
+
+
+    def calcular_total(self, itens):
+        total = 0
+
+        for item in itens:
+            total += item['preco'] * item['quantidade']
+
+        return total
+
+
     def aplicar_desconto(self, total, cliente):
         if cliente['tipo'] == 'VIP':
             total = total * 0.90
