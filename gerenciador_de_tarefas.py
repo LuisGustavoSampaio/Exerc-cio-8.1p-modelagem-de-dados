@@ -1,3 +1,4 @@
+#Code Smeel: Metodo longo - solução: quebrar em vario metodos
 class GerenciadorDeVendas:
 
     def processar_venda_e_gerar_relatorio(self, itens, cliente, metodo_pagamento):
